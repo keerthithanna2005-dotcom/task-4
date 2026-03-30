@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Web Application</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#333;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+.page{
+display:none;
+padding:40px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:15px;
+width:200px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+button{
+padding:8px 12px;
+background:#333;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#555;
+}
+
+input{
+padding:8px;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+background:white;
+margin:5px;
+padding:8px;
+display:flex;
+justify-content:space-between;
+width:200px;
+margin-left:auto;
+margin-right:auto;
+}
+
+footer{
+background:#333;
+color:white;
+text-align:center;
+padding:10px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+
+<h1>My Web Application</h1>
+
+<nav>
+
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('product')">Product</a>
+<a onclick="showPage('portfolio')">Portfolio</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('filter')">Product Filtering & Sorting</a>
+<a onclick="showPage('task')">Task</a>
+
+</nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<h2>Home</h2>
+
+<p>Welcome to my web application.</p>
+
+</div>
+
+
+
+<!-- PRODUCT -->
+
+<div id="product" class="page">
+
+<h2>Products</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>Laptop</h3>
+<p>Price: 600</p>
+</div>
+
+<div class="card">
+<h3>Mobile</h3>
+<p>Price: 400</p>
+</div>
+
+<div class="card">
+<h3>Headphones</h3>
+<p>Price: 150</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PORTFOLIO -->
+
+<div id="portfolio" class="page">
+
+<h2>Portfolio</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>Website Project</h3>
+<p>Responsive website design</p>
+</div>
+
+<div class="card">
+<h3>JavaScript App</h3>
+<p>Dynamic webpage</p>
+</div>
+
+<div class="card">
+<h3>Blog Page</h3>
+<p>Simple blog interface</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+
+<h2>About</h2>
+
+<p>I am a Computer Science student interested in Web Development and AI.</p>
+
+</div>
+
+
+
+<!-- PRODUCT FILTERING -->
+
+<div id="filter" class="page">
+
+<h2>Product Filtering & Sorting</h2>
+
+<button onclick="filterProduct('all')">All</button>
+<button onclick="filterProduct('electronics')">Electronics</button>
+<button onclick="filterProduct('accessories')">Accessories</button>
+
+<br><br>
+
+<select onchange="sortProduct(this.value)">
+<option value="">Sort Price</option>
+<option value="low">Low to High</option>
+<option value="high">High to Low</option>
+</select>
+
+<div class="container" id="productList">
+
+<div class="card" data-category="electronics" data-price="600">
+<h3>Laptop</h3>
+<p>Price: 600</p>
+</div>
+
+<div class="card" data-category="electronics" data-price="400">
+<h3>Mobile</h3>
+<p>Price: 400</p>
+</div>
+
+<div class="card" data-category="accessories" data-price="150">
+<h3>Headphones</h3>
+<p>Price: 150</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- TASK -->
+
+<div id="task" class="page">
+
+<h2>To-Do List</h2>
+
+<input type="text" id="taskInput" placeholder="Enter task">
+
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+
+
+<footer>
+
+<p>© 2026 My Web Project</p>
+
+</footer>
+
+
+
+<script>
+
+/* Page Navigation */
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(function(p){
+p.classList.remove("active");
+});
+
+document.getElementById(page).classList.add("active");
+
+}
+
+
+
+/* To Do List */
+
+function addTask(){
+
+let input=document.getElementById("taskInput");
+
+let task=input.value;
+
+if(task===""){
+alert("Enter a task");
+return;
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=task;
+
+let remove=document.createElement("button");
+
+remove.innerText="X";
+
+remove.onclick=function(){
+li.remove();
+}
+
+li.appendChild(remove);
+
+document.getElementById("taskList").appendChild(li);
+
+input.value="";
+
+}
+
+
+
+/* Product Filtering */
+
+function filterProduct(category){
+
+let items=document.querySelectorAll("#productList .card");
+
+items.forEach(function(item){
+
+if(category==="all"){
+item.style.display="block";
+}
+else if(item.dataset.category===category){
+item.style.display="block";
+}
+else{
+item.style.display="none";
+}
+
+});
+
+}
+
+
+
+/* Product Sorting */
+
+function sortProduct(type){
+
+let container=document.getElementById("productList");
+
+let items=[...container.children];
+
+items.sort(function(a,b){
+
+let priceA=parseInt(a.dataset.price);
+let priceB=parseInt(b.dataset.price);
+
+if(type==="low") return priceA-priceB;
+
+if(type==="high") return priceB-priceA;
+
+});
+
+items.forEach(item=>container.appendChild(item));
+
+}
+
+</script>
+
+
+</body>
+
+</html>
